@@ -353,7 +353,7 @@
             I care about the parts that are easy to skip. Writes are authenticated and compared in constant
             time. Rate limits are keyed on the caller, not on a header the caller controls. Findings are
             redacted before they are printed. Every one of these decisions has a test behind it, and the
-            tests run in CI on every push.
+            tests run in CI on every push to main and on every pull request.
           </p>
           <p>
             Backend is the direction I'm building toward. I'm also studying AI/ML, DevOps, security and
@@ -486,7 +486,7 @@
         </article>
 
         <article class="card">
-          <div class="shot"><img src="shot-3-healthwatch.png" alt="Terminal output of healthwatch checking two endpoints, both returning 200 with latency in milliseconds" loading="lazy"></div>
+          <div class="shot"><img src="shot-3-healthwatch.png" alt="Terminal output of healthwatch checking one endpoint, shortlink-api, returning HTTP 200 with 85 ms latency on the first attempt" loading="lazy"></div>
           <div class="card-body">
             <div class="card-top"><h3>healthwatch</h3></div>
             <p class="value">An uptime monitor that alerts on a change of state, not on every failed check.</p>
