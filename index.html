@@ -457,7 +457,7 @@
             <div class="card-top"><h3>shortlink-api</h3></div>
             <p class="value">A URL shortener that behaves like a real service: authenticated writes, expiring links and click analytics.</p>
             <ul>
-              <li>Writes need an API key compared in constant time; the public view returns four fields and nothing else.</li>
+              <li>Writes need an API key compared in constant time; the public view returns only <code>code</code>, <code>short_url</code> and <code>expires_at</code>.</li>
               <li>Rate limiting keyed on the caller's API key rather than a header it controls — <code>X-Forwarded-For</code> is trusted only behind a configured proxy.</li>
               <li>34 tests, and CI that boots a real uvicorn process and polls <code>/health</code> afterwards.</li>
             </ul>
