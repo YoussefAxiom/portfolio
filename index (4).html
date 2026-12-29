@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Ahmed — Back End Developer</title>
+<meta name="description" content="Youssef Ahmed — Back End Developer and first-year Computer Science student in Cairo. FastAPI, Python, C++, SQLite, Docker and tests that actually run.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Youssef Ahmed — Back End Developer">
+<meta property="og:description" content="Back End Developer and first-year Computer Science student in Cairo. Small systems that actually run, with tests to prove it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F14'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='%232DD4BF' text-anchor='middle'%3EYA%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#080B10;
+    --surface:#0E141C;
+    --surface-2:#111925;
+    --line:#1E2733;
+    --line-soft:#18202B;
+    --text:#E7EEF5;
+    --muted:#95A3B4;
+    --muted-2:#6F7F91;
+    --accent:#2DD4BF;
+    --accent-2:#818CF8;
+    --radius:18px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:rgba(45,212,191,.25)}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,11,16,.82);
+    backdrop-filter:saturate(140%) blur(12px);
+    -webkit-backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
+  .brand .mark{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(140deg,rgba(45,212,191,.18),rgba(129,140,248,.18));
+    border:1px solid rgba(45,212,191,.35);color:var(--accent);
+    font-size:12.5px;font-weight:700;letter-spacing:.04em;
+  }
+  .nav-links{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;
+    border:1px solid var(--line);border-radius:999px;padding:8px 15px;color:var(--text);
+    background:rgba(255,255,255,.02);transition:border-color .2s,background .2s;
+  }
+  .nav-cta:hover{border-color:rgba(45,212,191,.5);background:rgba(45,212,191,.08)}
+  @media (max-width:760px){ .nav-links{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+  .hero::before{
+    content:"";position:absolute;inset:-30% -10% auto -10%;height:640px;pointer-events:none;
+    background:
+      radial-gradient(600px 320px at 18% 22%,rgba(45,212,191,.13),transparent 70%),
+      radial-gradient(520px 300px at 82% 8%,rgba(129,140,248,.13),transparent 70%);
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;
+    padding:72px 0 40px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);font-weight:650;margin-bottom:18px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(45,212,191,.12)}
+  h1{font-size:clamp(2.5rem,5.4vw,3.9rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:720}
+  h1 .surname{color:var(--muted)}
+  .lede{font-size:clamp(1.02rem,1.6vw,1.16rem);color:#C3CFDC;max-width:58ch;margin:0 0 26px}
+  .lede strong{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:999px;
+    font-size:14.5px;font-weight:600;border:1px solid transparent;transition:transform .16s,background .2s,border-color .2s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#04231F}
+  .btn-primary:hover{background:#4FE3D0}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:rgba(45,212,191,.45);background:rgba(45,212,191,.07)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-size:12.5px;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.015);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+
+  .portrait{position:relative;justify-self:center;width:100%;max-width:290px}
+  .portrait-ring{
+    padding:1px;border-radius:25px;
+    background:linear-gradient(155deg,rgba(45,212,191,.55),rgba(129,140,248,.45) 55%,rgba(45,212,191,.12));
+    box-shadow:0 40px 90px -50px rgba(45,212,191,.55);
+  }
+  .portrait-frame{
+    aspect-ratio:1/1.12;border-radius:24px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(130% 100% at 18% 8%,rgba(45,212,191,.30),transparent 58%),
+      radial-gradient(130% 100% at 88% 100%,rgba(129,140,248,.32),transparent 60%),
+      linear-gradient(160deg,#0D161C,#090F15 60%,#0B1020);
+    display:grid;place-items:center;
+  }
+  .portrait-frame::after{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:28px 28px;
+    mask-image:radial-gradient(circle at 50% 42%,#000 28%,transparent 76%);
+    -webkit-mask-image:radial-gradient(circle at 50% 42%,#000 28%,transparent 76%);
+  }
+  .monogram{
+    position:relative;z-index:1;font-size:74px;font-weight:750;letter-spacing:-.04em;
+    background:linear-gradient(140deg,#EAF7F5,#2DD4BF 55%,#818CF8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .portrait-caption{
+    margin-top:14px;text-align:center;font-size:12.5px;color:var(--muted-2);letter-spacing:.02em;
+  }
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 0 8px}
+  .stat{
+    border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;background:var(--surface);
+  }
+  .stat b{display:block;font-size:1.6rem;letter-spacing:-.02em;font-weight:700}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0;border-bottom:1px solid var(--line-soft)}
+  section:last-of-type{border-bottom:0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+  .sec-label{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:650;margin-bottom:8px}
+  h2{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.02em;margin:0;font-weight:700}
+  .sec-note{color:var(--muted);font-size:14.5px;max-width:46ch;margin:0}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:52px}
+  .about-grid p{color:#BDCAD8;margin:0 0 16px;font-size:1.02rem}
+  .about-grid p:last-child{margin-bottom:0}
+  .about-grid strong{color:var(--text);font-weight:600}
+  .edu{
+    border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--surface);height:fit-content;
+  }
+  .edu .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px}
+  .edu h3{margin:0 0 4px;font-size:1.02rem;letter-spacing:-.01em}
+  .edu .school{color:var(--muted);font-size:14.5px}
+  .edu .years{margin-top:14px;font-size:13px;color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace}
+  .edu hr{border:0;border-top:1px solid var(--line-soft);margin:16px 0}
+  .edu .row{font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+  .edu .row b{color:var(--text);font-weight:600}
+
+  /* ---------- skills ---------- */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .skill{
+    border:1px solid var(--line-soft);border-radius:16px;padding:20px 20px 18px;background:var(--surface);
+  }
+  .skill h3{margin:0 0 12px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:650}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{
+    font-size:13px;color:#CFDAE6;background:rgba(255,255,255,.035);
+    border:1px solid var(--line);border-radius:8px;padding:4px 9px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+
+  /* ---------- projects ---------- */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .card{
+    display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--surface),#0B1117);overflow:hidden;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(45,212,191,.32);box-shadow:0 24px 50px -30px rgba(0,0,0,.95)}
+  .card .shot{
+    border-bottom:1px solid var(--line-soft);background:#0A0E13;
+    aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;padding:10px;
+  }
+  .card .shot img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+  .card-body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1}
+  .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .card h3{margin:0;font-size:1.16rem;letter-spacing:-.015em;font-weight:680}
+  .card h3 .ar{color:var(--muted);font-weight:500;font-size:.92rem;margin-left:6px}
+  .value{color:#BFCBD9;font-size:14.8px;margin:0 0 14px}
+  .shot-note{font-size:12.5px;color:var(--muted-2);margin:-6px 0 14px;font-style:italic}
+  .card ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:7px}
+  .card li{position:relative;padding-left:18px;font-size:14px;color:var(--muted)}
+  .card li::before{
+    content:"";position:absolute;left:0;top:.58em;width:6px;height:6px;border-radius:2px;
+    background:linear-gradient(140deg,var(--accent),var(--accent-2));opacity:.85;
+  }
+  .card .tags{margin-bottom:16px}
+  .card .tag{font-size:12px;padding:3px 8px}
+  .links{display:flex;gap:14px;margin-top:auto;font-size:14px;font-weight:600}
+  .links a{display:inline-flex;align-items:center;gap:6px;color:var(--accent)}
+  .links a.ghost{color:var(--muted)}
+  .links a:hover{text-decoration:underline;text-underline-offset:3px}
+  .links .sep{color:var(--line)}
+
+  /* ---------- certificates ---------- */
+  .certs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .cert{
+    display:flex;align-items:center;gap:14px;padding:15px 17px;border:1px solid var(--line-soft);
+    border-radius:14px;background:var(--surface);transition:border-color .18s,background .18s;
+  }
+  .cert:hover{border-color:rgba(45,212,191,.3);background:var(--surface-2)}
+  .cert .badge{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--accent);
+    background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.22);
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+  }
+  .cert .badge.violet{color:var(--accent-2);background:rgba(129,140,248,.1);border-color:rgba(129,140,248,.24)}
+  .cert .badge.amber{color:#FCD34D;background:rgba(252,211,77,.09);border-color:rgba(252,211,77,.22)}
+  .cert .badge.rose{color:#FB7185;background:rgba(251,113,133,.09);border-color:rgba(251,113,133,.22)}
+  .cert .txt{min-width:0;flex:1}
+  .cert .t{display:block;font-size:14.6px;font-weight:600;letter-spacing:-.005em}
+  .cert .i{display:block;font-size:12.8px;color:var(--muted-2);margin-top:3px}
+  .cert .go{font-size:12.5px;color:var(--muted);white-space:nowrap;font-weight:600}
+  .cert:hover .go{color:var(--accent)}
+  .certs-note{margin-top:16px;font-size:13px;color:var(--muted-2)}
+
+  /* ---------- contact ---------- */
+  .contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .contact a{
+    border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--surface);
+    display:flex;flex-direction:column;gap:6px;transition:transform .18s,border-color .18s;
+  }
+  .contact a:hover{transform:translateY(-2px);border-color:rgba(45,212,191,.35)}
+  .contact .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+  .contact .v{font-size:15.5px;font-weight:600}
+  .contact .h{font-size:13.5px;color:var(--muted)}
+
+  footer{padding:40px 0 56px;color:var(--muted-2);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:38px;padding:56px 0 48px}
+    .portrait{order:-1;max-width:210px;justify-self:start}
+    .about-grid{grid-template-columns:1fr;gap:28px}
+    .skill-grid{grid-template-columns:repeat(2,1fr)}
+    .projects{grid-template-columns:1fr}
+    .certs{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr}
+    section{padding:60px 0}
+  }
+  @media (max-width:560px){
+    .skill-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr;gap:10px}
+    .portrait{max-width:170px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="mark">YA</span> Youssef Ahmed</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">
+      GitHub
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Back End Developer · Cairo, Egypt</span>
+          <h1>Youssef <span class="surname">Ahmed</span></h1>
+          <p class="lede">
+            I build small backend systems that <strong>actually run</strong> — a deployed URL shortener API,
+            an uptime monitor, a secret scanner — and I write the tests that prove they work.
+          </p>
+          <p class="lede" style="font-size:.98rem;color:var(--muted);margin-bottom:24px">
+            First-year Computer Science student at Obour High Institute for Management &amp; Informatics.
+            ICPC trainee. Solving on Codeforces as <strong>Youssef_CS</strong>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View projects
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/youssefahmedhamdy/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <div class="hero-meta">
+            <span class="chip">Python</span>
+            <span class="chip">FastAPI</span>
+            <span class="chip">C++17</span>
+            <span class="chip">SQL</span>
+            <span class="chip">Docker</span>
+            <span class="chip">GitHub Actions</span>
+          </div>
+        </div>
+        <div class="portrait">
+          <div class="portrait-ring"><div class="portrait-frame"><span class="monogram">YA</span></div></div>
+          <p class="portrait-caption">Youssef Ahmed · Back End Developer</p>
+        </div>
+      </div>
+
+      <div class="stats" style="padding-bottom:56px">
+        <div class="stat"><b>39</b><span>public repositories on GitHub</span></div>
+        <div class="stat"><b>10</b><span>certifications, all verifiable</span></div>
+        <div class="stat"><b>8</b><span>projects below, with real screenshots</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label">About</div>
+          <h2>Small systems, built to hold up</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>
+            I'm a first-year Computer Science student in Cairo. Most of what I know came from building:
+            a URL shortener with API-key writes and click analytics, an uptime monitor that alerts on state
+            changes, a secret scanner that runs in CI, and a spam classifier written from the arithmetic up
+            instead of three lines around a library.
+          </p>
+          <p>
+            I care about the parts that are easy to skip. Writes are authenticated and compared in constant
+            time. Rate limits are keyed on the caller, not on a header the caller controls. Findings are
+            redacted before they are printed. Every one of these decisions has a test behind it, and the
+            tests run in CI on every push.
+          </p>
+          <p>
+            Backend is the direction I'm building toward. I'm also studying AI/ML, DevOps, security and
+            mobile so that the choice is made on evidence instead of a guess — and I keep everything I build
+            public, so anyone can read the code and check the claim.
+          </p>
+        </div>
+        <aside class="edu">
+          <div class="k">Education</div>
+          <h3>B.Sc. Computer Science</h3>
+          <div class="school">Obour High Institute for Management &amp; Informatics</div>
+          <div class="years">2026 — present · first year</div>
+          <hr>
+          <div class="row"><span>Focus</span><b>Back End · Problem solving</b></div>
+          <div class="row"><span>Training</span><b>ICPC</b></div>
+          <div class="row"><span>Codeforces</span><b>Youssef_CS</b></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label">Skills</div>
+          <h2>What I actually use</h2>
+        </div>
+        <p class="sec-note">Every item here appears in a project or a certificate on this page.</p>
+      </div>
+      <div class="skill-grid">
+        <div class="skill">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">C++17</span><span class="tag">Java</span>
+            <span class="tag">SQL</span><span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3>Backend</h3>
+          <div class="tags">
+            <span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">SQLite</span>
+            <span class="tag">API-key auth</span><span class="tag">Rate limiting</span><span class="tag">Docker</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3>Testing &amp; QA</h3>
+          <div class="tags">
+            <span class="tag">pytest</span><span class="tag">unittest</span><span class="tag">Selenium 4</span>
+            <span class="tag">TestNG</span><span class="tag">Test design</span><span class="tag">CI</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3>DevOps &amp; systems</h3>
+          <div class="tags">
+            <span class="tag">Linux</span><span class="tag">Git</span><span class="tag">GitHub Actions</span>
+            <span class="tag">CMake</span><span class="tag">Prometheus</span><span class="tag">SRE basics</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3>Data &amp; ML</h3>
+          <div class="tags">
+            <span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span>
+            <span class="tag">TF-IDF</span><span class="tag">Naive Bayes</span><span class="tag">Cross-validation</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3>Practice</h3>
+          <div class="tags">
+            <span class="tag">Problem solving</span><span class="tag">Codeforces</span>
+            <span class="tag">ICPC training</span><span class="tag">Technical writing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label">Projects</div>
+          <h2>Eight things I built and can show</h2>
+        </div>
+        <p class="sec-note">Each screenshot is the project itself: the deployed app, the live API docs, or the tool running on this machine.</p>
+      </div>
+
+      <div class="projects">
+
+        <article class="card">
+          <div class="shot"><img src="shortlink-api.png" alt="Swagger documentation page of the deployed shortlink-api, listing the health, links, public and analytics endpoints" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-top"><h3>shortlink-api</h3></div>
+            <p class="value">A URL shortener that behaves like a real service: authenticated writes, expiring links and click analytics.</p>
+            <ul>
+              <li>Writes need an API key compared in constant time; the public view returns four fields and nothing else.</li>
+              <li>Rate limiting keyed on the caller's API key rather than a header it controls — <code>X-Forwarded-For</code> is trusted only behind a configured proxy.</li>
+              <li>34 tests, and CI that boots a real uvicorn process and polls <code>/health</code> afterwards.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span>
+            </div>
+            <div class="links">
+              <a href="https://shortlink-api-hv4c.onrender.com/docs" target="_blank" rel="noopener">Live API docs</a>
+              <span class="sep">·</span>
+              <a class="ghost" href="https://github.com/YoussefAxiom/shortlink-api" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot tall"><img src="study-planner.png" alt="خطّتي study planner showing the daily dashboard with course deadlines and today's plan" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-top"><h3>khatty <span class="ar">خطّتي</span></h3></div>
+            <p class="value">An Arabic study planner for Egyptian university students: courses, deadlines and a daily plan built from what is actually due.</p>
+            <ul>
+              <li>Everything lives on the device — no server, no account, nothing to sync.</li>
+              <li>The day's plan and the reminders are computed from due dates, so an overdue item surfaces instead of sitting in a list.</li>
+              <li>Full RTL Arabic interface, with a demo-data mode so the tool can be seen working before it holds anything real.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">localStorage</span><span class="tag">GitHub Pages</span>
+            </div>
+            <div class="links">
+              <a href="https://youssefaxiom.github.io/study-planner/" target="_blank" rel="noopener">Live app</a>
+              <span class="sep">·</span>
+              <a class="ghost" href="https://github.com/YoussefAxiom/study-planner" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="healthwatch.png" alt="Terminal output of healthwatch checking two endpoints, both returning 200 with latency in milliseconds" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-top"><h3>healthwatch</h3></div>
+            <p class="value">An uptime monitor that alerts on a change of state, not on every failed check.</p>
+            <ul>
+              <li>HTTP checks with retries and body-substring matching, so a single blip does not become an alert.</li>
+              <li>Webhook alerts fire only on transitions; history is kept in SQLite and exposed as Prometheus <code>/metrics</code>.</li>
+              <li>15 tests run against throwaway local servers; CI also builds the Docker image and waits for <code>/metrics</code> to answer.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Prometheus</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span>
+            </div>
+            <div class="links">
+              <a class="ghost" href="https://github.com/YoussefAxiom/healthwatch" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="textguard.png" alt="Terminal output of a five-fold cross-validation showing accuracy 0.9756, precision 1.0 and recall 0.8179" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-top"><h3>textguard</h3></div>
+            <p class="value">A spam classifier written from the arithmetic up: tokeniser, TF-IDF, Naive Bayes and logistic regression — no scikit-learn.</p>
+            <ul>
+              <li>Typed-placeholder tokeniser and sublinear TF-IDF with L2 normalisation, standard library only.</li>
+              <li>Multinomial Naive Bayes with Laplace smoothing in log space, plus logistic regression trained by SGD.</li>
+              <li>Stratified 5-fold cross-validation on 5,574 SMS messages: precision 1.00, recall 0.82, accuracy 0.976.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">Naive Bayes</span><span class="tag">SGD</span><span class="tag">unittest</span>
+            </div>
+            <div class="links">
+              <a class="ghost" href="https://github.com/YoussefAxiom/textguard" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="leakcheck.png" alt="Terminal output of leakcheck reporting four redacted findings with fingerprints and severity" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-top"><h3>leakcheck</h3></div>
+            <p class="value">A secret scanner that finds credentials in a repository and shows enough to fix them, never enough to leak them.</p>
+            <ul>
+              <li>Pattern rules plus entropy checks; every finding is redacted and identified by fingerprint.</li>
+              <li>Allowlisting by path, rule or fingerprint, and SARIF output that drops into GitHub code scanning.</li>
+              <li>Staged-only mode runs inside a real git repository as a pre-commit check.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">SARIF</span><span class="tag">Git</span><span class="tag">GitHub Actions</span>
+            </div>
+            <div class="links">
+              <a class="ghost" href="https://github.com/YoussefAxiom/leakcheck" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="cpp-stress-lab.png" alt="Terminal output of stresslab finding a counterexample and shrinking it to a three-element input" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-top"><h3>cpp-stress-lab</h3></div>
+            <p class="value">Finds the input that breaks your solution, then shrinks it to the smallest case that still fails.</p>
+            <ul>
+              <li>Generates seeded random cases, so every failure can be replayed exactly.</li>
+              <li>Runs both solutions under a per-run time limit and compares their answers.</li>
+              <li>Shrinks a failing input automatically — the run above went from a 29-byte case to an 11-byte one.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">C++17</span><span class="tag">CMake</span><span class="tag">ctest</span><span class="tag">GitHub Actions</span>
+            </div>
+            <div class="links">
+              <a class="ghost" href="https://github.com/YoussefAxiom/cpp-stress-lab" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="pocket-log.png" alt="Terminal output of the pocket-log test suite: thirteen tests passing" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-top"><h3>pocket-log</h3></div>
+            <p class="value">An offline-first practice log: streak, hours, and the tags you keep losing points on.</p>
+            <ul>
+              <li>No backend and no account — entries live in IndexedDB on the device.</li>
+              <li>The logic is a plain module tested with <code>node --test</code>, separate from the UI, so every rule is testable without a browser.</li>
+              <li>CSV export, so the log stays yours to move.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">IndexedDB</span><span class="tag">Node test runner</span>
+            </div>
+            <div class="links">
+              <a class="ghost" href="https://github.com/YoussefAxiom/pocket-log" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="codeforces-coach.png" alt="Terminal output of codeforces-coach printing a per-tag skill profile and next rating target for a public Codeforces handle" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-top"><h3>codeforces-coach</h3></div>
+            <p class="value">Reads a Codeforces profile and recommends what to solve next, ranked by the tags you are weakest in.</p>
+            <p class="shot-note">Screenshot: a report generated from a public profile (<code>--handle Benq</code>), not mine.</p>
+            <ul>
+              <li>Builds a per-tag skill profile from real submissions, then weights the recommendations toward weak tags.</li>
+              <li>A disk cache means a plan costs one API call.</li>
+              <li>Standard library only, with offline unit tests against fixtures, so CI never depends on Codeforces being up.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Codeforces API</span><span class="tag">unittest</span>
+            </div>
+            <div class="links">
+              <a class="ghost" href="https://github.com/YoussefAxiom/codeforces-coach" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label">Certificates</div>
+          <h2>Ten certificates, each one verifiable</h2>
+        </div>
+        <p class="sec-note">Issued in December 2026. The link on every card goes to the issuer's own verification page.</p>
+      </div>
+
+      <div class="certs">
+        <a class="cert" href="https://www.hackerrank.com/certificates/03f67c698eb8" target="_blank" rel="noopener">
+          <span class="badge">HR</span>
+          <span class="txt"><span class="t">SQL (Basic) Certificate</span><span class="i">HackerRank · score 100</span></span>
+          <span class="go">Verify →</span>
+        </a>
+        <a class="cert" href="https://www.hackerrank.com/certificates/e6447a6cb055" target="_blank" rel="noopener">
+          <span class="badge">HR</span>
+          <span class="txt"><span class="t">Python (Basic) Certificate</span><span class="i">HackerRank · score 100</span></span>
+          <span class="go">Verify →</span>
+        </a>
+        <a class="cert" href="https://www.kaggle.com/learn/certification/youssefahmed8908/python" target="_blank" rel="noopener">
+          <span class="badge violet">KG</span>
+          <span class="txt"><span class="t">Python</span><span class="i">Kaggle Learn · certificate of completion</span></span>
+          <span class="go">Verify →</span>
+        </a>
+        <a class="cert" href="https://www.kaggle.com/learn/certification/youssefahmed8908/pandas" target="_blank" rel="noopener">
+          <span class="badge violet">KG</span>
+          <span class="txt"><span class="t">Pandas</span><span class="i">Kaggle Learn · certificate of completion</span></span>
+          <span class="go">Verify →</span>
+        </a>
+        <a class="cert" href="https://www.kaggle.com/learn/certification/youssefahmed8908/intro-to-machine-learning" target="_blank" rel="noopener">
+          <span class="badge violet">KG</span>
+          <span class="txt"><span class="t">Intro to Machine Learning</span><span class="i">Kaggle Learn · certificate of completion</span></span>
+          <span class="go">Verify →</span>
+        </a>
+        <a class="cert" href="https://www.kaggle.com/learn/certification/youssefahmed8908/intermediate-machine-learning" target="_blank" rel="noopener">
+          <span class="badge violet">KG</span>
+          <span class="txt"><span class="t">Intermediate Machine Learning</span><span class="i">Kaggle Learn · certificate of completion</span></span>
+          <span class="go">Verify →</span>
+        </a>
+        <a class="cert" href="https://www.credly.com/badges/e74a0e43-d5b0-443f-b81b-4be46c0e4282" target="_blank" rel="noopener">
+          <span class="badge amber">AWS</span>
+          <span class="txt"><span class="t">Introduction to Generative AI — Training Badge</span><span class="i">AWS Educate · Credly badge</span></span>
+          <span class="go">Verify →</span>
+        </a>
+        <a class="cert" href="https://www.credly.com/badges/916b9ad0-f69f-4e9d-8901-caab2377c9a1" target="_blank" rel="noopener">
+          <span class="badge rose">LF</span>
+          <span class="txt"><span class="t">LFS162 — DevOps and Site Reliability Engineering</span><span class="i">The Linux Foundation · Credly badge</span></span>
+          <span class="go">Verify →</span>
+        </a>
+        <a class="cert" href="https://maharatech.gov.eg/mod/customcert/verify_certificate.php?code=mOovSwqkX6" target="_blank" rel="noopener">
+          <span class="badge">MT</span>
+          <span class="txt"><span class="t">ISTQB Foundation Level</span><span class="i">MaharaTech (ITIDA) · credential mOovSwqkX6</span></span>
+          <span class="go">Verify →</span>
+        </a>
+        <a class="cert" href="https://maharatech.gov.eg/mod/customcert/verify_certificate.php?code=jiIWdcwGDd" target="_blank" rel="noopener">
+          <span class="badge">MT</span>
+          <span class="txt"><span class="t">Introduction to Software Testing Concepts &amp; Techniques</span><span class="i">MaharaTech (ITIDA) · credential jiIWdcwGDd</span></span>
+          <span class="go">Verify →</span>
+        </a>
+      </div>
+      <p class="certs-note">All ten were issued in December 2026 and verified at the issuer's page. Nothing here is a course in progress.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label">Contact</div>
+          <h2>Let's talk</h2>
+        </div>
+        <p class="sec-note">Based in Cairo, Egypt. Reachable in English or Arabic, and set up to work remotely.</p>
+      </div>
+      <div class="contact">
+        <a href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">
+          <span class="k">GitHub</span>
+          <span class="v">github.com/YoussefAxiom</span>
+          <span class="h">39 public repositories, 8 of them featured above.</span>
+        </a>
+        <a href="https://www.linkedin.com/in/youssefahmedhamdy/" target="_blank" rel="noopener">
+          <span class="k">LinkedIn</span>
+          <span class="v">linkedin.com/in/youssefahmedhamdy</span>
+          <span class="h">Projects, certifications and education in one place.</span>
+        </a>
+        <a href="https://codeforces.com/profile/Youssef_CS" target="_blank" rel="noopener">
+          <span class="k">Codeforces</span>
+          <span class="v">Youssef_CS</span>
+          <span class="h">Competitive programming, ICPC training.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Youssef Ahmed</span>
+      <span>Hand-written HTML and CSS. No framework, no trackers.</span>
+    </footer>
+  </div>
+</main>
+
+</body>
+</html>
