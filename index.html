@@ -125,6 +125,10 @@
   .about-card p{margin:0;color:var(--muted);font-size:16px}
   .about-card .link{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:15px;
     color:var(--accent);font-weight:600}
+  .about-card code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;
+    background:var(--surface-2);border:1px solid var(--line-soft);border-radius:6px;padding:1px 6px;color:#CBD9E7}
+  .oss-meta{margin:14px 0 0;font-size:13.5px;color:var(--muted-2);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .edu{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .edu h3{margin:0;font-size:19px}
@@ -216,7 +220,7 @@
   .foot-inner a:hover{color:var(--text)}
 
   @media(min-width:1001px){
-    .cert-grid > .cert:last-child{grid-column:2 / 4}
+    .cert-grid > .cert:last-child:nth-child(4n+1){grid-column:2 / 4}
   }
   @media(max-width:1000px){
     .hero-grid{grid-template-columns:1fr;gap:44px}
@@ -238,7 +242,7 @@
     .hero .lede{font-size:18.5px}
     .build-grid{grid-template-columns:1fr}
     .cert-grid{grid-template-columns:1fr 1fr}
-    .cert-grid > .cert:last-child{grid-column:1 / -1}
+    .cert-grid > .cert:last-child:nth-child(odd){grid-column:1 / -1}
     .mini-grid{grid-template-columns:1fr}
     .case .body{padding:30px 24px}
     .case .shot{padding:14px}
@@ -260,6 +264,7 @@
       <a href="#about">About</a>
       <a href="#build">What I build</a>
       <a href="#work">Work</a>
+      <a href="#oss">Open source</a>
       <a href="#contact">Contact</a>
       <a href="#credentials">Credentials</a>
     </nav>
@@ -276,7 +281,7 @@
         <span class="eyebrow"><span class="dot"></span>Backend Developer · Cairo, Egypt</span>
         <h1>Youssef <span>Ahmed</span></h1>
         <p class="lede">I build backend systems that <b>actually run</b>, and I write tests for the parts that matter.</p>
-        <p class="sub">First-year Computer Science student at Obour High Institute for Management &amp; Informatics. Each project links to its code, and every credential links to a public verification page.</p>
+        <p class="sub">First-year Computer Science student at Obour High Institute for Management &amp; Informatics. Each project links to its code, and every credential links to the page its issuer publishes for it.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#work">See my work ↓</a>
           <button class="btn btn-ghost" type="button" data-copy-email aria-label="Copy the email address youssefahmed8908@gmail.com to the clipboard"><span class="copy-label">Copy email</span></button>
@@ -536,6 +541,25 @@
 
   <hr class="rule">
 
+  <!-- ================= OPEN SOURCE ================= -->
+  <section id="oss">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Open source</span>
+          <h2>A patch in someone else's code</h2>
+        </div>
+        <p>One change to a tool I use, sent upstream instead of kept in a local fork.</p>
+      </div>
+
+      <article class="about-card">
+        <h3>pgcli: escaping single quotes in SQL dump output</h3>
+        <p>pgcli's <code>\T sql-insert</code> and <code>\T sql-update</code> wrapped each value in single quotes without escaping the quotes inside it, so a row like <code>O'Brien</code> produced a script that stopped at psql, and a value written to break out of the literal became extra statements. The patch doubles every single quote and leaves backslashes alone, which is how SQL writes a quote inside a string. Five tests cover it in the formatter suite, and four of them fail on <code>main</code> without the change.</p>
+        <p class="oss-meta">dbcli/pgcli · pull request #1729 · open · 30 December 2026</p>
+        <a class="link" href="https://github.com/dbcli/pgcli/pull/1729" target="_blank" rel="noopener">Read the pull request →</a>
+      </article>
+    </div>
+  </section>
 
   <hr class="rule">
 
@@ -580,9 +604,9 @@
       <div class="sec-head">
         <div>
           <span class="eyebrow">Credentials</span>
-          <h2>Thirteen credentials</h2>
+          <h2>Eighteen credentials</h2>
         </div>
-        <p>Skill certificates, course completions and badges. Each card shows a public verification page, and the link opens it so you can check the record yourself.</p>
+        <p>Skill certificates, course completions and skill badges. Where the issuer publishes a public verification page the link opens it, so you can check the record yourself.</p>
       </div>
 
       <div class="cert-grid">
@@ -684,6 +708,56 @@
             <h3>LFS162: Introduction to DevOps and Site Reliability Engineering</h3>
             <p class="type">Training badge</p>
             <a class="verify" href="https://www.credly.com/badges/916b9ad0-f69f-4e9d-8901-caab2377c9a1" target="_blank" rel="noopener">Verify →</a>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="thumb contain"><img src="cert-cisco-modern-ai.jpg" alt="Credly badge page for the Cisco Introduction to Modern AI badge, issued to Youssef Ahmed" loading="lazy" width="700" height="240"></div>
+          <div class="info">
+            <span class="issuer">Cisco · Credly</span>
+            <h3>Introduction to Modern AI</h3>
+            <p class="type">Course completion badge · 6-hour course</p>
+            <a class="verify" href="https://www.credly.com/badges/e46577e4-f565-41b8-b0b0-9a311a919c7d" target="_blank" rel="noopener">Verify →</a>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="thumb contain"><img src="cert-mongo-networking.jpg" alt="MongoDB skill badge artwork for Securing MongoDB Atlas Networking" loading="lazy" width="700" height="240"></div>
+          <div class="info">
+            <span class="issuer">MongoDB University</span>
+            <h3>Securing MongoDB Atlas Networking</h3>
+            <p class="type">Skill badge · 10 of 10 on the skill check · 30 December 2026</p>
+            <a class="verify" href="https://learn.mongodb.com/courses/networking-security-atlas" target="_blank" rel="noopener">Badge page →</a>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="thumb contain"><img src="cert-mongo-resilience.jpg" alt="MongoDB skill badge artwork for Data Resilience in MongoDB Atlas" loading="lazy" width="700" height="240"></div>
+          <div class="info">
+            <span class="issuer">MongoDB University</span>
+            <h3>Data Resilience in MongoDB Atlas</h3>
+            <p class="type">Skill badge · 30 December 2026</p>
+            <a class="verify" href="https://learn.mongodb.com/courses/data-resilience-atlas" target="_blank" rel="noopener">Badge page →</a>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="thumb contain"><img src="cert-mongo-aggregation.jpg" alt="MongoDB skill badge artwork for MongoDB Aggregation Fundamentals" loading="lazy" width="700" height="240"></div>
+          <div class="info">
+            <span class="issuer">MongoDB University</span>
+            <h3>MongoDB Aggregation Fundamentals</h3>
+            <p class="type">Skill badge · 30 December 2026</p>
+            <a class="verify" href="https://learn.mongodb.com/courses/fundamentals-of-data-transformation" target="_blank" rel="noopener">Badge page →</a>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="thumb contain"><img src="cert-mongo-sharding.jpg" alt="MongoDB skill badge artwork for MongoDB Sharding Strategies" loading="lazy" width="700" height="240"></div>
+          <div class="info">
+            <span class="issuer">MongoDB University</span>
+            <h3>MongoDB Sharding Strategies</h3>
+            <p class="type">Skill badge · 8 of 10 on the skill check · 30 December 2026</p>
+            <a class="verify" href="https://www.credly.com/badges/49ce73d8-4a83-4b88-ae61-281cf16f0c4a" target="_blank" rel="noopener">Verify →</a>
           </div>
         </article>
 
