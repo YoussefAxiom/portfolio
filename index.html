@@ -162,19 +162,34 @@
   .case .links{display:flex;gap:18px;font-size:15px;font-weight:600}
   .case .links a{color:var(--accent)}
 
+  /* smaller projects */
+  .more-head{margin:64px 0 24px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted-2);font-weight:650}
+  .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .mini{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;transition:border-color .18s ease,transform .18s ease}
+  .mini:hover{border-color:rgba(45,212,191,.4);transform:translateY(-2px)}
+  .mini img{width:100%;height:148px;object-fit:cover;border-bottom:1px solid var(--line-soft);background:#05080C}
+  .mini .mb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .mini h3{margin:0;font-size:17px;letter-spacing:-.015em}
+  .mini p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+  .mini .mfoot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;gap:12px;
+    flex-wrap:wrap;font-size:13px;color:var(--muted-2)}
+  .mini .mfoot a{color:var(--accent);font-weight:600}
+
   /* credentials */
-  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .cert{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;
     display:flex;flex-direction:column;transition:border-color .18s ease,transform .18s ease}
   .cert:hover{border-color:rgba(45,212,191,.4);transform:translateY(-2px)}
   .cert .thumb{background:#F4F6F8;border-bottom:1px solid var(--line)}
-  .cert .thumb img{width:100%;height:168px;object-fit:cover;object-position:top left}
+  .cert .thumb img{width:100%;height:112px;object-fit:cover;object-position:top left}
   .cert .thumb.contain img{object-fit:contain;background:#fff;object-position:center}
-  .cert .info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .cert .issuer{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);font-weight:650}
-  .cert h3{margin:2px 0 0;font-size:16.5px;line-height:1.4;letter-spacing:-.01em}
-  .cert .type{font-size:14px;color:var(--muted);margin:0}
-  .cert .verify{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:600;color:var(--accent)}
+  .cert .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .cert .issuer{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);font-weight:650}
+  .cert h3{margin:2px 0 0;font-size:14px;line-height:1.35;letter-spacing:-.01em}
+  .cert .type{font-size:12.5px;color:var(--muted);margin:0}
+  .cert .verify{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:var(--accent)}
 
   /* contact */
   .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
@@ -195,7 +210,7 @@
   .foot-inner a:hover{color:var(--text)}
 
   @media(min-width:1001px){
-    .cert-grid > .cert:last-child{grid-column:2}
+    .cert-grid > .cert:last-child{grid-column:2 / 4}
   }
   @media(max-width:1000px){
     .hero-grid{grid-template-columns:1fr;gap:44px}
@@ -203,6 +218,7 @@
     .about-grid{grid-template-columns:1fr}
     .build-grid{grid-template-columns:1fr 1fr}
     .cert-grid{grid-template-columns:1fr 1fr}
+    .mini-grid{grid-template-columns:1fr 1fr}
     .case,.case:nth-child(even){grid-template-columns:1fr}
     .case:nth-child(even) .shot{order:0}
     .contact-grid{grid-template-columns:1fr;gap:40px}
@@ -214,7 +230,10 @@
     .wrap{padding:0 20px}
     .hero{padding:64px 0 74px}
     .hero .lede{font-size:18.5px}
-    .build-grid,.cert-grid{grid-template-columns:1fr}
+    .build-grid{grid-template-columns:1fr}
+    .cert-grid{grid-template-columns:1fr 1fr}
+    .cert-grid > .cert:last-child{grid-column:1 / -1}
+    .mini-grid{grid-template-columns:1fr}
     .case .body{padding:30px 24px}
     .case .shot{padding:14px}
     .about-card,.edu{padding:26px 24px}
@@ -235,8 +254,8 @@
       <a href="#about">About</a>
       <a href="#build">What I build</a>
       <a href="#work">Work</a>
-      <a href="#credentials">Credentials</a>
       <a href="#contact">Contact</a>
+      <a href="#credentials">Credentials</a>
     </nav>
     <a class="nav-cta" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
@@ -385,13 +404,12 @@
       <div class="sec-head">
         <div>
           <span class="eyebrow">Work</span>
-          <h2>Eight projects, each one openable</h2>
+          <h2>Three projects, in depth</h2>
         </div>
-        <p>Each screenshot is the project itself: the deployed app, the running tool, or the test suite. Every card links to the code.</p>
+        <p>Each of these is a working system with the tests to match. Six more sit below them: smaller, but just as real, and every one links to its code.</p>
       </div>
 
       <div class="work-list">
-
         <article class="case">
           <div class="shot"><img src="shot-1-shortlink-api.jpg" alt="Swagger documentation page of shortlink-api, listing the health, links, public and analytics endpoints" loading="lazy" width="1000" height="625"></div>
           <div class="body">
@@ -415,74 +433,10 @@
             </div>
           </div>
         </article>
-
-        <article class="case">
-          <div class="shot"><img src="shot-2-study-planner.jpg" alt="خطّتي study planner showing the daily dashboard with course deadlines and today's plan" loading="lazy" width="1000" height="625"></div>
-          <div class="body">
-            <div class="top"><h3 class="name">khatty <span style="color:var(--muted-2);font-size:18px;font-weight:500">خطّتي</span></h3><span class="kicker">02</span></div>
-            <p class="value">An Arabic study planner for Egyptian university students: courses, deadlines and a daily plan built from what is actually due.</p>
-            <h4>The problem</h4>
-            <p class="value">Deadlines scattered across course pages and group chats, with nothing telling a student what to do today.</p>
-            <h4>What I built</h4>
-            <ul>
-              <li>Everything lives on the device: no server, no account, nothing to sync.</li>
-              <li>The day's plan and reminders are computed from due dates, so an overdue item surfaces instead of sitting in a list.</li>
-              <li>Full right-to-left Arabic interface, with a demo-data mode so the tool can be seen working before it holds anything real.</li>
-            </ul>
-            <div class="foot">
-              <div class="tech"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>localStorage</span><span>GitHub Pages</span></div>
-              <div class="links">
-                <a href="https://youssefaxiom.github.io/study-planner/" target="_blank" rel="noopener">Open the app</a>
-                <a href="https://github.com/YoussefAxiom/study-planner" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="shot"><img src="shot-3-healthwatch.jpg" alt="Terminal output of healthwatch checking one endpoint, shortlink-api, returning HTTP 200 with 85 ms latency on the first attempt" loading="lazy" width="1000" height="514"></div>
-          <div class="body">
-            <div class="top"><h3 class="name">healthwatch</h3><span class="kicker">03</span></div>
-            <p class="value">An uptime monitor that alerts on a change of state, not on every failed check.</p>
-            <h4>The problem</h4>
-            <p class="value">Monitors that page you on every blip get muted, and a muted monitor is worse than none.</p>
-            <h4>What I built</h4>
-            <ul>
-              <li>Checks with retries and body-substring matching, so a single blip does not become an alert.</li>
-              <li>Webhook alerts fire only on transitions; history is kept in SQLite and exposed as Prometheus <code>/metrics</code>.</li>
-              <li>15 tests run against throwaway local servers; CI also builds the Docker image and waits for <code>/metrics</code> to answer.</li>
-            </ul>
-            <div class="foot">
-              <div class="tech"><span>Python</span><span>SQLite</span><span>Prometheus</span><span>Docker</span><span>GitHub Actions</span></div>
-              <div class="links"><a href="https://github.com/YoussefAxiom/healthwatch" target="_blank" rel="noopener">Code</a></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="shot"><img src="shot-4-textguard.jpg" alt="Terminal output of a five-fold cross-validation showing accuracy 0.9756, precision 1.0 and recall 0.8179" loading="lazy" width="1000" height="514"></div>
-          <div class="body">
-            <div class="top"><h3 class="name">textguard</h3><span class="kicker">04</span></div>
-            <p class="value">A spam classifier written from the arithmetic up: tokeniser, TF-IDF, Naive Bayes and logistic regression, with no scikit-learn.</p>
-            <h4>The problem</h4>
-            <p class="value">Importing a classifier teaches you the import. Writing one teaches you what the numbers mean.</p>
-            <h4>What I built</h4>
-            <ul>
-              <li>Typed-placeholder tokeniser and sublinear TF-IDF with L2 normalisation, standard library only.</li>
-              <li>Multinomial Naive Bayes with Laplace smoothing in log space, plus logistic regression trained by SGD.</li>
-              <li>Stratified 5-fold cross-validation on 5,574 SMS messages: precision 1.00, recall 0.82, accuracy 0.976.</li>
-            </ul>
-            <div class="foot">
-              <div class="tech"><span>Python</span><span>TF-IDF</span><span>Naive Bayes</span><span>SGD</span><span>unittest</span></div>
-              <div class="links"><a href="https://github.com/YoussefAxiom/textguard" target="_blank" rel="noopener">Code</a></div>
-            </div>
-          </div>
-        </article>
-
         <article class="case">
           <div class="shot"><img src="shot-5-leakcheck.jpg" alt="Terminal output of leakcheck reporting four redacted findings with fingerprints and severity" loading="lazy" width="1000" height="575"></div>
           <div class="body">
-            <div class="top"><h3 class="name">leakcheck</h3><span class="kicker">05</span></div>
+            <div class="top"><h3 class="name">leakcheck</h3><span class="kicker">02</span></div>
             <p class="value">A secret scanner that finds credentials in a repository and shows enough to fix them, never enough to leak them.</p>
             <h4>The problem</h4>
             <p class="value">A scanner that prints the secret it found has just copied the secret into your terminal and your logs.</p>
@@ -498,11 +452,10 @@
             </div>
           </div>
         </article>
-
         <article class="case">
           <div class="shot"><img src="shot-6-cpp-stress-lab.jpg" alt="Terminal output of stresslab finding a counterexample and shrinking it to a three-element input" loading="lazy" width="1000" height="514"></div>
           <div class="body">
-            <div class="top"><h3 class="name">cpp-stress-lab</h3><span class="kicker">06</span></div>
+            <div class="top"><h3 class="name">cpp-stress-lab</h3><span class="kicker">03</span></div>
             <p class="value">Finds the input that breaks your solution, then shrinks it to the smallest case that still fails.</p>
             <h4>The problem</h4>
             <p class="value">A wrong answer on a 200-element test tells you nothing you can debug.</p>
@@ -518,53 +471,100 @@
             </div>
           </div>
         </article>
+      </div>
 
-        <article class="case">
-          <div class="shot"><img src="shot-7-pocket-log.jpg" alt="Terminal output of the pocket-log test suite: thirteen tests passing" loading="lazy" width="1000" height="636"></div>
-          <div class="body">
-            <div class="top"><h3 class="name">pocket-log</h3><span class="kicker">07</span></div>
-            <p class="value">An offline-first practice log: streak, hours, and the tags you keep losing points on.</p>
-            <h4>The problem</h4>
-            <p class="value">Practice logs die when they need an account and a connection before they record anything.</p>
-            <h4>What I built</h4>
-            <ul>
-              <li>No backend and no account: entries live in IndexedDB on the device.</li>
-              <li>The logic is a plain module tested with <code>node --test</code>, separate from the UI, so every rule is testable without a browser.</li>
-              <li>CSV export, so the log stays yours to move.</li>
-            </ul>
-            <div class="foot">
-              <div class="tech"><span>JavaScript</span><span>PWA</span><span>IndexedDB</span><span>Node test runner</span></div>
-              <div class="links"><a href="https://github.com/YoussefAxiom/pocket-log" target="_blank" rel="noopener">Code</a></div>
-            </div>
+      <h3 class="more-head">Six more projects</h3>
+      <div class="mini-grid">
+        <article class="mini">
+          <img src="shot-2-study-planner.jpg" alt="Screenshot of the خطّتي study planner dashboard showing course deadlines and today's plan" loading="lazy" width="1000" height="625">
+          <div class="mb">
+            <h3>khatty <span style="color:var(--muted-2);font-size:15px;font-weight:500">خطّتي</span></h3>
+            <p>An Arabic study planner for Egyptian university students: courses, deadlines and a daily plan built from what is due.</p>
+            <div class="mfoot"><span>JavaScript · localStorage</span><span><a href="https://youssefaxiom.github.io/study-planner/" target="_blank" rel="noopener">Live app</a> · <a href="https://github.com/YoussefAxiom/study-planner" target="_blank" rel="noopener">Code</a></span></div>
           </div>
         </article>
-
-        <article class="case">
-          <div class="shot"><img src="shot-8-codeforces-coach.jpg" alt="Terminal output of codeforces-coach printing a per-tag skill profile and next rating target for a public Codeforces handle" loading="lazy" width="1000" height="575"></div>
-          <div class="body">
-            <div class="top"><h3 class="name">codeforces-coach</h3><span class="kicker">08</span></div>
-            <p class="value">Reads a Codeforces profile and recommends what to solve next, ranked by the tags you are weakest in.</p>
-            <h4>The problem</h4>
-            <p class="value">"Solve more problems" is not advice. Knowing which tag is costing you rating is.</p>
-            <h4>What I built</h4>
-            <ul>
-              <li>Builds a per-tag skill profile from real submissions, then weights the recommendations toward weak tags.</li>
-              <li>A disk cache means a plan costs one API call.</li>
-              <li>Standard library only, with offline unit tests against fixtures, so CI never depends on Codeforces being up.</li>
-            </ul>
-            <p class="value" style="font-size:14.5px;color:var(--muted-2);margin:0">The run above is against a public Codeforces profile (Benq), not mine: it is there to show the tool working on real submission history.</p>
-            <div class="foot">
-              <div class="tech"><span>Python</span><span>Codeforces API</span><span>unittest</span></div>
-              <div class="links"><a href="https://github.com/YoussefAxiom/codeforces-coach" target="_blank" rel="noopener">Code</a></div>
-            </div>
+        <article class="mini">
+          <img src="shot-3-healthwatch.jpg" alt="Terminal output of healthwatch checking an endpoint and returning HTTP 200" loading="lazy" width="1000" height="514">
+          <div class="mb">
+            <h3>healthwatch</h3>
+            <p>An uptime monitor that alerts on a change of state, not on every failed check.</p>
+            <div class="mfoot"><span>Python · SQLite · Prometheus</span><span><a href="https://github.com/YoussefAxiom/healthwatch" target="_blank" rel="noopener">Code</a></span></div>
           </div>
         </article>
-
+        <article class="mini">
+          <img src="shot-4-textguard.jpg" alt="Terminal output of a five-fold cross-validation with accuracy, precision and recall" loading="lazy" width="1000" height="514">
+          <div class="mb">
+            <h3>textguard</h3>
+            <p>A spam classifier written from the arithmetic up: TF-IDF, Naive Bayes and SGD, no scikit-learn.</p>
+            <div class="mfoot"><span>Python · unittest</span><span><a href="https://github.com/YoussefAxiom/textguard" target="_blank" rel="noopener">Code</a></span></div>
+          </div>
+        </article>
+        <article class="mini">
+          <img src="shot-7-pocket-log.jpg" alt="Terminal output of the pocket-log test suite passing" loading="lazy" width="1000" height="636">
+          <div class="mb">
+            <h3>pocket-log</h3>
+            <p>An offline-first practice log: streak, hours and the tags you keep losing points on.</p>
+            <div class="mfoot"><span>JavaScript · IndexedDB</span><span><a href="https://github.com/YoussefAxiom/pocket-log" target="_blank" rel="noopener">Code</a></span></div>
+          </div>
+        </article>
+        <article class="mini">
+          <img src="shot-8-codeforces-coach.jpg" alt="Terminal output of codeforces-coach printing a per-tag skill profile for a public Codeforces handle" loading="lazy" width="1000" height="575">
+          <div class="mb">
+            <h3>codeforces-coach</h3>
+            <p>Reads a Codeforces profile and recommends what to solve next, weighted toward the weak tags.</p>
+            <div class="mfoot"><span>Python · Codeforces API</span><span><a href="https://github.com/YoussefAxiom/codeforces-coach" target="_blank" rel="noopener">Code</a></span></div>
+          </div>
+        </article>
+        <article class="mini">
+          <img src="shot-9-selenium-qa-suite.jpg" alt="GitHub Actions page listing the workflow runs of selenium-qa-suite" loading="lazy" width="1280" height="580">
+          <div class="mb">
+            <h3>selenium-qa-suite</h3>
+            <p>A Selenium 4 and TestNG suite with page objects, headless Chrome and a CI run on every push.</p>
+            <div class="mfoot"><span>Java · Selenium 4 · TestNG</span><span><a href="https://github.com/YoussefAxiom/selenium-qa-suite" target="_blank" rel="noopener">Code</a></span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <hr class="rule">
+
+
+  <hr class="rule">
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Contact</span>
+        <h2>Let's talk</h2>
+        <p>I'm based in Cairo and set up to work remotely. I answer in English or Arabic, usually the same day. The fastest way to reach me is email.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:youssefahmed8908@gmail.com?subject=Hello%20Youssef">Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="contact-list">
+        <a class="contact-item" href="mailto:youssefahmed8908@gmail.com">
+          <div><div class="k">Email</div><div class="v">youssefahmed8908@gmail.com</div></div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-item" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">
+          <div><div class="k">GitHub</div><div class="v">github.com/YoussefAxiom</div></div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/youssefahmedhamdy/" target="_blank" rel="noopener">
+          <div><div class="k">LinkedIn</div><div class="v">linkedin.com/in/youssefahmedhamdy</div></div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-item" href="https://codeforces.com/profile/Youssef_CS" target="_blank" rel="noopener">
+          <div><div class="k">Codeforces</div><div class="v">Youssef_CS</div></div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= CREDENTIALS ================= -->
   <section id="credentials">
@@ -572,9 +572,9 @@
       <div class="sec-head">
         <div>
           <span class="eyebrow">Credentials</span>
-          <h2>Thirteen credentials, each one verifiable</h2>
+          <h2>Thirteen credentials</h2>
         </div>
-        <p>Skill certificates, course completions and badges. Each card shows a public verification page, and the link opens that page so you can check it yourself.</p>
+        <p>Skill certificates, course completions and badges. Each card shows a public verification page, and the link opens it so you can check the record yourself.</p>
       </div>
 
       <div class="cert-grid">
@@ -709,42 +709,6 @@
           </div>
         </article>
 
-      </div>
-    </div>
-  </section>
-
-  <hr class="rule">
-
-  <!-- ================= CONTACT ================= -->
-  <section id="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <span class="eyebrow"><span class="dot"></span>Contact</span>
-        <h2>Let's talk</h2>
-        <p>I'm based in Cairo and set up to work remotely. I answer in English or Arabic, usually the same day. The fastest way to reach me is email.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:youssefahmed8908@gmail.com?subject=Hello%20Youssef">Email me</a>
-          <a class="btn btn-ghost" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-
-      <div class="contact-list">
-        <a class="contact-item" href="mailto:youssefahmed8908@gmail.com">
-          <div><div class="k">Email</div><div class="v">youssefahmed8908@gmail.com</div></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="contact-item" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">
-          <div><div class="k">GitHub</div><div class="v">github.com/YoussefAxiom</div></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="contact-item" href="https://www.linkedin.com/in/youssefahmedhamdy/" target="_blank" rel="noopener">
-          <div><div class="k">LinkedIn</div><div class="v">linkedin.com/in/youssefahmedhamdy</div></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="contact-item" href="https://codeforces.com/profile/Youssef_CS" target="_blank" rel="noopener">
-          <div><div class="k">Codeforces</div><div class="v">Youssef_CS</div></div>
-          <span class="arrow">→</span>
-        </a>
       </div>
     </div>
   </section>
