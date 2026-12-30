@@ -324,7 +324,7 @@
         </div>
         <div class="about-card">
           <h3>The important parts are tested</h3>
-          <p>34 tests on the URL shortener, 15 on the monitor, five-fold cross-validation on the classifier. Selected projects run their suites in CI on push and pull request, and the numbers here were reproduced by running each test suite locally.</p>
+          <p>40 tests on the URL shortener, 19 on the monitor, five-fold cross-validation on the classifier. Selected projects run their suites in CI on push and pull request, and the numbers here were reproduced by running each test suite locally.</p>
           <a class="link" href="https://github.com/YoussefAxiom/shortlink-api" target="_blank" rel="noopener">Read the test suite →</a>
         </div>
         <div class="about-card">
@@ -428,7 +428,7 @@
             <ul>
               <li>Writes need an API key compared in constant time; the public view returns only <code>code</code>, <code>short_url</code> and <code>expires_at</code>.</li>
               <li>Rate limiting keyed on the caller's API key rather than a header it controls. <code>X-Forwarded-For</code> is trusted only behind a configured proxy.</li>
-              <li>34 tests, and CI that boots a real uvicorn process and polls <code>/health</code> afterwards.</li>
+              <li>40 tests, and CI that boots a real uvicorn process and polls <code>/health</code> afterwards.</li>
               <li>The demo page replays requests and responses recorded from the running service. There is no always-on URL to try: it runs on a free instance that sleeps when idle and resets its data when it restarts.</li>
             </ul>
             <div class="foot">
