@@ -96,6 +96,11 @@
   .hero .lede b{color:var(--text);font-weight:650}
   .hero .sub{margin:16px 0 0;font-size:16px;color:var(--muted-2);max-width:540px}
   .actions{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 0}
+  .email-line{margin:16px 0 0;color:var(--muted);font-size:15px}
+  .email-text{color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:14.5px;user-select:all;-webkit-user-select:all}
+  button.btn{font:inherit;cursor:pointer}
+  button.btn.copied{border-color:rgba(45,212,191,.65);color:var(--accent)}
   .chips{display:flex;gap:9px;flex-wrap:wrap;margin:30px 0 0}
   .chip{font-size:14px;color:#B9C7D6;border:1px solid var(--line);background:var(--surface);
     border-radius:999px;padding:7px 15px}
@@ -273,9 +278,10 @@
         <p class="sub">First-year Computer Science student at Obour High Institute for Management &amp; Informatics. Each project links to its code, and every credential links to a public verification page.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#work">See my work ↓</a>
-          <a class="btn btn-ghost" href="mailto:youssefahmed8908@gmail.com">Email me</a>
+          <button class="btn btn-ghost" type="button" data-copy-email aria-label="Copy the email address youssefahmed8908@gmail.com to the clipboard"><span class="copy-label">Copy email</span></button>
           <a class="btn btn-ghost" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">GitHub</a>
         </div>
+        <p class="email-line">Or write to <span class="email-text">youssefahmed8908@gmail.com</span></p>
         <div class="chips">
           <span class="chip">Python</span>
           <span class="chip">FastAPI</span>
@@ -540,9 +546,10 @@
         <h2>Let's talk</h2>
         <p>I'm based in Cairo and set up to work remotely. I answer in English or Arabic, usually the same day. The fastest way to reach me is email.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="mailto:youssefahmed8908@gmail.com?subject=Hello%20Youssef">Email me</a>
+          <button class="btn btn-primary" type="button" data-copy-email aria-label="Copy the email address youssefahmed8908@gmail.com to the clipboard"><span class="copy-label">Copy email</span></button>
           <a class="btn btn-ghost" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">GitHub</a>
         </div>
+        <p class="email-line">Or write to <span class="email-text">youssefahmed8908@gmail.com</span></p>
       </div>
 
       <div class="contact-list">
@@ -718,9 +725,56 @@
 <footer>
   <div class="wrap foot-inner">
     <div>© 2026 Youssef Ahmed</div>
-    <div>Hand-written HTML and CSS. No framework, no trackers, no fonts to download.</div>
+    <div>Hand-written HTML, CSS and a few lines of JavaScript. No framework, no trackers, no fonts to download.</div>
   </div>
 </footer>
 
+<script>
+(function () {
+  var EMAIL = "youssefahmed8908@gmail.com";
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.top = "-1000px";
+      document.body.appendChild(field);
+      field.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+      document.body.removeChild(field);
+      ok ? resolve() : reject(new Error("copy failed"));
+    });
+  }
+  function selectAddress() {
+    var node = document.querySelector(".email-text");
+    if (!node || !window.getSelection) return;
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy-email]"), function (button) {
+    var label = button.querySelector(".copy-label") || button;
+    var original = label.textContent;
+    button.addEventListener("click", function () {
+      copyText(EMAIL).then(function () {
+        button.classList.add("copied");
+        label.textContent = "Copied";
+        setTimeout(function () { button.classList.remove("copied"); label.textContent = original; }, 2000);
+      }).catch(function () {
+        label.textContent = "Selected below";
+        selectAddress();
+        setTimeout(function () { label.textContent = original; }, 3000);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
