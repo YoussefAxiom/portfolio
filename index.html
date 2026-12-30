@@ -194,6 +194,9 @@
     color:var(--muted-2);font-size:14.5px}
   .foot-inner a:hover{color:var(--text)}
 
+  @media(min-width:1001px){
+    .cert-grid > .cert:last-child{grid-column:2}
+  }
   @media(max-width:1000px){
     .hero-grid{grid-template-columns:1fr;gap:44px}
     .portrait{max-width:340px;aspect-ratio:1/1}
@@ -217,6 +220,9 @@
     .about-card,.edu{padding:26px 24px}
     .sec-head{gap:18px;margin-bottom:38px}
     .btn{padding:13px 20px;font-size:15px}
+    .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .hero .actions .btn{justify-content:center}
+    .hero .actions .btn-primary{grid-column:1 / -1}
   }
 </style>
 </head>
@@ -402,7 +408,7 @@
             <div class="foot">
               <div class="tech"><span>FastAPI</span><span>SQLite</span><span>Docker</span><span>pytest</span><span>GitHub Actions</span></div>
               <div class="links">
-                <a href="https://youssefaxiom.github.io/shortlink-api/demo/" target="_blank" rel="noopener">Live demo</a>
+                <a href="https://youssefaxiom.github.io/shortlink-api/demo/" target="_blank" rel="noopener">See recorded responses</a>
                 <a href="https://github.com/YoussefAxiom/shortlink-api" target="_blank" rel="noopener">Code</a>
               </div>
             </div>
@@ -425,7 +431,7 @@
             <div class="foot">
               <div class="tech"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>localStorage</span><span>GitHub Pages</span></div>
               <div class="links">
-                <a href="https://youssefaxiom.github.io/study-planner/" target="_blank" rel="noopener">Live app</a>
+                <a href="https://youssefaxiom.github.io/study-planner/" target="_blank" rel="noopener">Open the app</a>
                 <a href="https://github.com/YoussefAxiom/study-planner" target="_blank" rel="noopener">Code</a>
               </div>
             </div>
