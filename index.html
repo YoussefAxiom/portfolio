@@ -100,6 +100,7 @@
   .email-text{color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
     font-size:14.5px;user-select:all;-webkit-user-select:all}
   button.btn{font:inherit;cursor:pointer}
+  button.contact-item{font:inherit;cursor:pointer;text-align:left;width:100%}
   button.btn.copied{border-color:rgba(45,212,191,.65);color:var(--accent)}
   .chips{display:flex;gap:9px;flex-wrap:wrap;margin:30px 0 0}
   .chip{font-size:14px;color:#B9C7D6;border:1px solid var(--line);background:var(--surface);
@@ -553,10 +554,10 @@
       </div>
 
       <div class="contact-list">
-        <a class="contact-item" href="mailto:youssefahmed8908@gmail.com">
+        <button class="contact-item" type="button" data-copy-email aria-label="Copy the email address youssefahmed8908@gmail.com to the clipboard">
           <div><div class="k">Email</div><div class="v">youssefahmed8908@gmail.com</div></div>
-          <span class="arrow">→</span>
-        </a>
+          <span class="arrow"><span class="copy-label">Copy</span></span>
+        </button>
         <a class="contact-item" href="https://github.com/YoussefAxiom" target="_blank" rel="noopener">
           <div><div class="k">GitHub</div><div class="v">github.com/YoussefAxiom</div></div>
           <span class="arrow">→</span>
