@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Youssef Ahmed — Backend Developer</title>
-<meta name="description" content="Youssef Ahmed — Backend Developer and first-year Computer Science student in Cairo. FastAPI, Python, C++, SQLite, Docker and tests that actually run.">
+<meta name="description" content="Youssef Ahmed — Backend Developer and first-year Computer Science student in Cairo. C# / .NET, Python, FastAPI, MongoDB, C++, SQLite, Docker and tests that actually run.">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Youssef Ahmed">
 <meta property="og:title" content="Youssef Ahmed — Backend Developer">
-<meta property="og:description" content="Backend Developer and first-year Computer Science student in Cairo. Small backend systems in Python, FastAPI and C++, with tests covering defined behaviour.">
+<meta property="og:description" content="Backend Developer and first-year Computer Science student in Cairo. Small backend systems in C# / .NET, Python, Node and C++, with tests covering defined behaviour.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://youssefaxiom.github.io/portfolio/">
 <meta property="og:site_name" content="Youssef Ahmed">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Youssef Ahmed — Backend Developer, Cairo, Egypt">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Youssef Ahmed — Backend Developer">
-<meta name="twitter:description" content="Backend Developer and first-year Computer Science student in Cairo. Small backend systems in Python, FastAPI and C++, with tests covering defined behaviour.">
+<meta name="twitter:description" content="Backend Developer and first-year Computer Science student in Cairo. Small backend systems in C# / .NET, Python, Node and C++, with tests covering defined behaviour.">
 <meta name="twitter:image" content="https://youssefaxiom.github.io/portfolio/share.png">
 <meta name="twitter:image:alt" content="Youssef Ahmed — Backend Developer, Cairo, Egypt">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F14'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='%232DD4BF' text-anchor='middle'%3EYA%3C/text%3E%3C/svg%3E">
@@ -290,7 +290,9 @@
         <p class="email-line">Or write to <span class="email-text">youssefahmed8908@gmail.com</span></p>
         <div class="chips">
           <span class="chip">Python</span>
+          <span class="chip">C# / .NET</span>
           <span class="chip">FastAPI</span>
+          <span class="chip">MongoDB</span>
           <span class="chip">C++17</span>
           <span class="chip">SQL</span>
           <span class="chip">Docker</span>
@@ -416,16 +418,79 @@
       <div class="sec-head">
         <div>
           <span class="eyebrow">Work</span>
-          <h2>Three projects, in depth</h2>
+          <h2>Six projects, in depth</h2>
         </div>
         <p>Each of these is a working system with the tests to match. Six more sit below them: smaller, but just as real, and every one links to its code.</p>
       </div>
 
       <div class="work-list">
         <article class="case">
+          <div class="shot"><img src="shot-10-shopdesk-dashboard.jpg" alt="ShopDesk dashboard: 30-day revenue, orders today, orders waiting to be paid, low stock, a 14-day revenue chart, recent orders and best sellers" loading="lazy" width="1000" height="852"></div>
+          <div class="body">
+            <div class="top"><h3 class="name">shopdesk-dashboard</h3><span class="kicker">01</span></div>
+            <p class="value">An admin dashboard for a small shop: the four numbers an owner checks every morning, and orders that can only move forward.</p>
+            <h4>The problem</h4>
+            <p class="value">An owner does not need a chart of everything. They need today's revenue, what is still unpaid and what is about to run out on one screen, and an order that cannot jump from pending straight to shipped.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>Server-rendered ASP.NET Core MVC with EF Core and SQLite: dashboard, products, orders and cookie sign-in. Razor views and a hand-written stylesheet, no JavaScript framework.</li>
+              <li>Revenue for the last 30 days, orders today, pending orders, low stock, a 14-day chart, best sellers and the orders that need attention, computed in a reporting service rather than in the controller so the numbers can be tested on their own.</li>
+              <li>Order states are enforced: pending, paid, shipped, or cancelled. An illegal move is refused, and cancelling puts the items back in stock. Only an admin can deactivate a product.</li>
+              <li>10 integration tests that send real HTTP requests through the real middleware and authentication, against a database seeded exactly like a fresh clone.</li>
+            </ul>
+            <div class="foot">
+              <div class="tech"><span>C#</span><span>ASP.NET Core 8</span><span>EF Core</span><span>SQLite</span><span>Razor</span></div>
+              <div class="links"><a href="https://github.com/YoussefAxiom/shopdesk-dashboard" target="_blank" rel="noopener">Code</a></div>
+            </div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="shot"><img src="shot-11-sales-insight.jpg" alt="Sales-insight report: gradient boosting scored 14,203 MAE against 15,960 for the seasonal naive baseline, with the actual and forecast lines plotted over the last 28 days" loading="lazy" width="1000" height="1000"></div>
+          <div class="body">
+            <div class="top"><h3 class="name">sales-insight</h3><span class="kicker">02</span></div>
+            <p class="value">Can a model beat "same weekday last week" on days it has never seen, and by how much? A forecast published with its baseline printed next to it.</p>
+            <h4>The problem</h4>
+            <p class="value">A shop plans staff, stock and cash by day, usually by feel. The useful question is narrower and checkable: does a model actually beat the obvious rule, on data it was not trained on?</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>541,909 invoice lines from the UCI Online Retail dataset, cleaned and aggregated to 374 days of revenue. Closed days stay in as zero rather than being dropped: a closed Sunday is information.</li>
+              <li>The last 28 days are never used for fitting. Features are lags and rolling statistics of earlier days only, so nothing reads the day it predicts.</li>
+              <li>Three models scored the same way: seasonal naive as the baseline, ridge regression and gradient boosting. Gradient boosting finished 11% better on MAE (14,203 against 15,960), and the report keeps the baseline visible instead of hiding it.</li>
+              <li>18 tests, one of them a release gate on model quality, and the report is published as a static page you can open.</li>
+            </ul>
+            <div class="foot">
+              <div class="tech"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>pytest</span><span>GitHub Pages</span></div>
+              <div class="links">
+                <a href="https://youssefaxiom.github.io/sales-insight/" target="_blank" rel="noopener">Live report</a>
+                <a href="https://github.com/YoussefAxiom/sales-insight" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="shot"><img src="shot-12-mongo-catalog-ci.jpg" alt="GitHub Actions page showing the mongo-catalog CI workflow finishing with a green check" loading="lazy" width="1000" height="344"></div>
+          <div class="body">
+            <div class="top"><h3 class="name">mongo-catalog</h3><span class="kicker">03</span></div>
+            <p class="value">A product catalog API where two people editing the same product cannot silently overwrite each other.</p>
+            <h4>The problem</h4>
+            <p class="value">A catalog is read by everyone and written by a few, and the classic failure is a stale edit that erases someone else's change. Deleting a product breaks every order that still points at it.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>Products and a real category tree, weighted full-text search, filters on category, price, tag and stock, five sort orders, and pagination that reports the total and the page count.</li>
+              <li>Reads are public; every write needs an API key. A <code>PATCH</code> carries the <code>version</code> you last read, so a stale write gets <code>409</code> with the current version instead of overwriting the newer one.</li>
+              <li>Archive instead of delete, so a product an order references stays addressable. A category cannot be deleted while it still holds products or children.</li>
+              <li>OpenAPI 3.0 with a Swagger page at <code>/docs</code>, and 33 integration tests against a real MongoDB that run in CI.</li>
+            </ul>
+            <div class="foot">
+              <div class="tech"><span>Node.js</span><span>MongoDB</span><span>OpenAPI</span><span>GitHub Actions</span></div>
+              <div class="links"><a href="https://github.com/YoussefAxiom/mongo-catalog" target="_blank" rel="noopener">Code</a></div>
+            </div>
+          </div>
+        </article>
+        <article class="case">
           <div class="shot"><img src="shot-1-shortlink-api.jpg" alt="Swagger documentation page of shortlink-api, listing the health, links, public and analytics endpoints" loading="lazy" width="1000" height="625"></div>
           <div class="body">
-            <div class="top"><h3 class="name">shortlink-api</h3><span class="kicker">01</span></div>
+            <div class="top"><h3 class="name">shortlink-api</h3><span class="kicker">04</span></div>
             <p class="value">A URL shortener that behaves like a real service: authenticated writes, expiring links and click analytics.</p>
             <h4>The problem</h4>
             <p class="value">A shortener looks trivial until writes need authentication, links need to expire, and clicks need counting without trusting the caller.</p>
@@ -448,7 +513,7 @@
         <article class="case">
           <div class="shot"><img src="shot-5-leakcheck.jpg" alt="Terminal output of leakcheck reporting four redacted findings with fingerprints and severity" loading="lazy" width="1000" height="575"></div>
           <div class="body">
-            <div class="top"><h3 class="name">leakcheck</h3><span class="kicker">02</span></div>
+            <div class="top"><h3 class="name">leakcheck</h3><span class="kicker">05</span></div>
             <p class="value">A secret scanner that finds credentials in a repository and shows enough to fix them, never enough to leak them.</p>
             <h4>The problem</h4>
             <p class="value">A scanner that prints the secret it found has just copied the secret into your terminal and your logs.</p>
@@ -467,7 +532,7 @@
         <article class="case">
           <div class="shot"><img src="shot-6-cpp-stress-lab.jpg" alt="Terminal output of stresslab finding a counterexample and shrinking it to a three-element input" loading="lazy" width="1000" height="514"></div>
           <div class="body">
-            <div class="top"><h3 class="name">cpp-stress-lab</h3><span class="kicker">03</span></div>
+            <div class="top"><h3 class="name">cpp-stress-lab</h3><span class="kicker">06</span></div>
             <p class="value">Finds the input that breaks your solution, then shrinks it to the smallest case that still fails.</p>
             <h4>The problem</h4>
             <p class="value">A wrong answer on a 200-element test tells you nothing you can debug.</p>
@@ -883,3 +948,4 @@
 </script>
 </body>
 </html>
+
