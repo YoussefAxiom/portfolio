@@ -341,7 +341,7 @@
         </div>
         <div class="about-card">
           <h3>The important parts are tested</h3>
-          <p>40 tests on the URL shortener, 19 on the monitor, five-fold cross-validation on the classifier. Selected projects run their suites in CI on push and pull request, and the numbers here were reproduced by running each test suite locally.</p>
+          <p>40 tests on the URL shortener, 23 on the monitor, five-fold cross-validation on the classifier. Selected projects run their suites in CI on push and pull request, and the numbers here were reproduced by running each test suite locally.</p>
           <a class="link" href="https://github.com/YoussefAxiom/shortlink-api" target="_blank" rel="noopener">Read the test suite →</a>
         </div>
         <div class="about-card">
@@ -466,7 +466,7 @@
               <li>541,909 invoice lines from the UCI Online Retail dataset, cleaned and aggregated to 374 days of revenue. Closed days stay in as zero rather than being dropped: a closed Sunday is information.</li>
               <li>The last 28 days are never used for fitting. Features are lags and rolling statistics of earlier days only, so nothing reads the day it predicts.</li>
               <li>Three models scored the same way: seasonal naive as the baseline, ridge regression and gradient boosting. Gradient boosting finished 11% better on MAE (14,203 against 15,960), and the report keeps the baseline visible instead of hiding it.</li>
-              <li>18 tests, one of them a release gate on model quality, and the report is published as a static page you can open.</li>
+              <li>21 tests, one of them a release gate on model quality, and the report is published as a static page you can open.</li>
             </ul>
             <div class="foot">
               <div class="tech"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>pytest</span><span>GitHub Pages</span></div>
@@ -489,7 +489,7 @@
               <li>Products and a real category tree, weighted full-text search, filters on category, price, tag and stock, five sort orders, and pagination that reports the total and the page count.</li>
               <li>Reads are public; every write needs an API key. A <code>PATCH</code> carries the <code>version</code> you last read, so a stale write gets <code>409</code> with the current version instead of overwriting the newer one.</li>
               <li>Archive instead of delete, so a product an order references stays addressable. A category cannot be deleted while it still holds products or children.</li>
-              <li>OpenAPI 3.0 with a Swagger page at <code>/docs</code>, and 36 integration tests against a real MongoDB that run in CI.</li>
+              <li>OpenAPI 3.0 with a Swagger page at <code>/docs</code>, and 56 integration tests against a real MongoDB that run in CI.</li>
             </ul>
             <div class="foot">
               <div class="tech"><span>Node.js</span><span>MongoDB</span><span>OpenAPI</span><span>GitHub Actions</span></div>
@@ -958,4 +958,3 @@
 </script>
 </body>
 </html>
-
